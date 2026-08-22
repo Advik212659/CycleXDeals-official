@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CycleXDeals — Buy. Ride. Sell.</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+:root{
+    --green:#16a34a;
+    --dark-green:#087f3d;
+    --light-green:#dcfce7;
+    --dark:#111827;
+    --gray:#6b7280;
+    --light:#f3f4f6;
+    --white:#fff;
+    --red:#ef4444;
+}
+
+body{
+    background:#f5f7f6;
+    color:var(--dark);
+}
+
+header{
+    background:white;
+    border-bottom:1px solid #e5e7eb;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.navbar{
+    max-width:1200px;
+    margin:auto;
+    height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 20px;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:800;
+    color:var(--green);
+}
+
+.logo span{
+    color:var(--dark);
+}
+
+nav{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+nav button{
+    border:none;
+    background:transparent;
+    padding:10px 14px;
+    cursor:pointer;
+    font-weight:600;
+    border-radius:8px;
+}
+
+nav button:hover{
+    background:var(--light-green);
+}
+
+.sell-nav{
+    background:var(--green)!important;
+    color:white;
+}
+
+.hero{
+    background:linear-gradient(135deg,#064e2b,#16a34a);
+    color:white;
+    padding:70px 20px;
+}
+
+.hero-content{
+    max-width:1200px;
+    margin:auto;
+}
+
+.hero h1{
+    font-size:clamp(38px,6vw,65px);
+    margin-bottom:12px;
+}
+
+.hero p{
+    font-size:20px;
+    opacity:.9;
+    margin-bottom:30px;
+}
+
+.search-box{
+    max-width:700px;
+    display:flex;
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.search-box input{
+    flex:1;
+    border:none;
+    padding:17px;
+    font-size:16px;
+    outline:none;
+}
+
+.search-box button{
+    border:none;
+    background:#111827;
+    color:white;
+    padding:0 25px;
+    cursor:pointer;
+}
+
+main{
+    max-width:1200px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+.section-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.section-title h2{
+    font-size:28px;
+}
+
+.categories{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:15px;
+    margin-bottom:45px;
+}
+
+.category{
+    background:white;
+    border:1px solid #e5e7eb;
+    padding:22px 10px;
+    text-align:center;
+    border-radius:14px;
+    cursor:pointer;
+    transition:.2s;
+    font-weight:700;
+}
+
+.category:hover,
+.category.active{
+    background:var(--light-green);
+    border-color:var(--green);
+    transform:translateY(-2px);
+}
+
+.category-icon{
+    font-size:35px;
+    margin-bottom:8px;
+}
+
+.filters{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.filters select{
+    padding:11px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    background:white;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    border:1px solid #e5e7eb;
+    transition:.2s;
+    position:relative;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.bike-image{
+    height:210px;
+    background:linear-gradient(135deg,#e5e7eb,#f9fafb);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:90px;
+}
+
+.favorite{
+    position:absolute;
+    right:12px;
+    top:12px;
+    background:white;
+    border:none;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+
+.favorite.active{
+    color:var(--red);
+}
+
+.card-body{
+    padding:18px;
+}
+
+.card-body h3{
+    margin-bottom:7px;
+}
+
+.price{
+    color:var(--green);
+    font-size:22px;
+    font-weight:800;
+    margin:10px 0;
+}
+
+.details{
+    color:var(--gray);
+    font-size:14px;
+    line-height:1.7;
+}
+
+.location{
+    margin-top:10px;
+    font-size:14px;
+    color:var(--gray);
+}
+
+.view-button{
+    width:100%;
+    margin-top:15px;
+    padding:11px;
+    border:none;
+    background:var(--dark);
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.view-button:hover{
+    background:var(--green);
+}
+
+.sell-section{
+    display:none;
+    max-width:750px;
+    margin:20px auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    border:1px solid #e5e7eb;
+}
+
+.sell-section h2{
+    margin-bottom:25px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:7px;
+    font-weight:600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    font-size:15px;
+}
+
+.form-group textarea{
+    min-height:110px;
+    resize:vertical;
+}
+
+.catalog-search{
+    margin-bottom:8px;
+}
+
+.catalog-search input{
+    width:100%;
+    padding:11px 12px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    font-size:14px;
+    outline:none;
+}
+
+.catalog-search input:focus{
+    border-color:var(--green);
+}
+
+.catalog-select{
+    width:100%;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    background:white;
+    font-size:15px;
+}
+
+.catalog-select:disabled{
+    background:#f3f4f6;
+    color:#9ca3af;
+}
+
+.catalog-help{
+    font-size:12px;
+    color:#6b7280;
+    margin-top:6px;
+}
+
+.ev-note{
+    background:#ecfdf5;
+    border:1px solid #bbf7d0;
+    padding:12px;
+    border-radius:9px;
+    margin-bottom:18px;
+    font-size:13px;
+    color:#166534;
+}
+
+.submit-button{
+    width:100%;
+    padding:14px;
+    border:none;
+    background:var(--green);
+    color:white;
+    font-size:16px;
+    font-weight:700;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.submit-button:hover{
+    background:var(--dark-green);
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    z-index:500;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal-content{
+    background:white;
+    width:100%;
+    max-width:550px;
+    max-height:90vh;
+    overflow-y:auto;
+    border-radius:15px;
+    padding:30px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    right:18px;
+    top:14px;
+    border:none;
+    background:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+.modal-price{
+    color:var(--green);
+    font-size:28px;
+    font-weight:800;
+    margin:15px 0;
+}
+
+.contact-button{
+    width:100%;
+    padding:14px;
+    border:none;
+    background:var(--green);
+    color:white;
+    border-radius:8px;
+    margin-top:20px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:700;
+}
+
+.message-box{
+    background:#f3f4f6;
+    border-radius:10px;
+    padding:12px;
+    max-height:280px;
+    overflow-y:auto;
+    margin:15px 0;
+    min-height:120px;
+}
+
+.msg{
+    background:#e5e7eb;
+    padding:10px 12px;
+    border-radius:10px;
+    margin-bottom:8px;
+    width:fit-content;
+    max-width:85%;
+}
+
+.msg.me{
+    background:var(--light-green);
+    margin-left:auto;
+}
+
+footer{
+    background:#111827;
+    color:white;
+    padding:40px 20px;
+    margin-top:50px;
+}
+
+.footer-content{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    gap:30px;
+}
+
+.footer-content p{
+    color:#9ca3af;
+    margin-top:8px;
+}
+
+@media(max-width:800px){
+
+    .grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .categories{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:550px){
+
+    .navbar{
+        height:auto;
+        padding:15px;
+        flex-direction:column;
+        gap:10px;
+    }
+
+    nav{
+        width:100%;
+        justify-content:center;
+    }
+
+    .hero{
+        padding:45px 20px;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .categories{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .footer-content{
+        flex-direction:column;
+    }
+}
+
+
+/* V2 ACCOUNT + LOCATION + MANAGEMENT */
+.auth-button{border:1px solid #d1d5db!important;background:white!important;color:#111827!important}
+.auth-button.logged-in{background:var(--light-green)!important;border-color:#86efac!important;color:#166534!important}
+.nav-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;margin-left:4px}
+.profile-pill{font-size:13px;color:#374151;font-weight:700;max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.location-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.manage-row{display:flex;gap:8px;margin-top:10px}
+.manage-btn{flex:1;padding:9px;border-radius:8px;border:1px solid #d1d5db;background:#fff;cursor:pointer;font-weight:700}
+.manage-btn.delete{color:#b91c1c;border-color:#fecaca;background:#fff5f5}
+.manage-btn.edit{color:#166534;border-color:#bbf7d0;background:#f0fdf4}
+.auth-tabs{display:flex;gap:8px;margin-bottom:18px}.auth-tab{flex:1;border:1px solid #d1d5db;background:#f9fafb;padding:10px;border-radius:8px;cursor:pointer;font-weight:700}.auth-tab.active{background:var(--light-green);border-color:#86efac;color:#166534}
+.auth-status{padding:10px;border-radius:8px;background:#f3f4f6;color:#374151;font-size:13px;margin-bottom:12px;display:none}.auth-status.show{display:block}
+.user-info-box{background:#f9fafb;border:1px solid #e5e7eb;padding:12px;border-radius:10px;margin-bottom:16px}
+.messages-list{max-height:430px;overflow:auto}.message-thread{padding:12px;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:8px;background:#fff;cursor:pointer}.message-thread:hover{border-color:#86efac;background:#f0fdf4}.unread-dot{width:9px;height:9px;border-radius:50%;background:var(--red);display:inline-block;margin-left:7px}
+@media(max-width:550px){.location-grid{grid-template-columns:1fr}.manage-row{flex-direction:column}.profile-pill{display:none}}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="navbar">
+
+<div class="logo">
+CycleX<span>Deals</span>
+</div>
+
+<nav>
+
+<button onclick="showHome()">Home</button>
+
+<button onclick="scrollToListings()">Browse</button>
+
+<button onclick="showMessages()">💬 Messages <span id="navUnread" class="nav-badge" style="display:none">0</span></button>
+
+<button id="accountButton" class="auth-button" onclick="openAuth()">👤 Log in</button>
+
+<button class="sell-nav" onclick="showSell()">
++ Sell Cycle
+</button>
+
+</nav>
+
+</div>
+</header>
+
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Buy. Ride. Sell.</h1>
+
+<p>India's marketplace made for cyclists.</p>
+
+<div class="search-box">
+
+<input
+id="searchInput"
+type="search"
+placeholder="Search cycles, brands or models..."
+oninput="searchBikes()"
+>
+
+<button onclick="searchBikes()">🔍 Search</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<main>
+
+<section id="listingSection">
+
+<div class="section-title">
+<h2>Browse Categories</h2>
+</div>
+
+
+<div class="categories">
+
+<div class="category active"
+onclick="filterCategory('All',this)">
+<div class="category-icon">🚲</div>
+All
+</div>
+
+<div class="category"
+onclick="filterCategory('MTB',this)">
+<div class="category-icon">⛰️</div>
+MTB
+</div>
+
+<div class="category"
+onclick="filterCategory('E-Bike',this)">
+<div class="category-icon">⚡</div>
+E-Bikes
+</div>
+
+<div class="category"
+onclick="filterCategory('Road',this)">
+<div class="category-icon">🏁</div>
+Road
+</div>
+
+<div class="category"
+onclick="filterCategory('Kids',this)">
+<div class="category-icon">🧒</div>
+Kids
+</div>
+
+</div>
+
+
+<div class="filters">
+
+<select id="conditionFilter" onchange="applyFilters()">
+<option value="All">All Conditions</option>
+<option value="New">New</option>
+<option value="Used">Used</option>
+</select>
+
+<select id="priceFilter" onchange="applyFilters()">
+<option value="All">Any Price</option>
+<option value="10000">Under ₹10,000</option>
+<option value="20000">Under ₹20,000</option>
+<option value="50000">Under ₹50,000</option>
+<option value="100000">Under ₹1,00,000</option>
+<option value="200000">Under ₹2,00,000</option>
+</select>
+
+<select id="locationStateFilter" onchange="populateBrowseCities();applyFilters()">
+<option value="All">All India — State/UT</option>
+</select>
+
+<select id="locationCityFilter" onchange="applyFilters()" disabled>
+<option value="All">All cities</option>
+</select>
+
+</div>
+
+
+<div id="bikeGrid" class="grid"></div>
+
+</section>
+
+
+<section id="sellSection" class="sell-section">
+
+<h2>🚲 Sell Your Cycle</h2>
+
+<div class="ev-note">
+⚡ Selling an electric cycle? Choose an EV brand below and the model list will automatically show only models from that brand.
+</div>
+
+
+<input type="hidden" id="editingListingId" value="">
+<form onsubmit="addBike(event)">
+
+
+<div class="form-group">
+
+<label>Brand</label>
+
+<div class="catalog-search">
+
+<input
+id="brandSearch"
+type="search"
+placeholder="🔎 Search Indian cycle or EV brand..."
+oninput="filterBrandOptions()"
+>
+
+</div>
+
+
+<select
+id="brand"
+class="catalog-select"
+required
+onchange="updateModelOptions()"
+>
+
+<option value="">Select a brand</option>
+
+</select>
+
+<div class="catalog-help">
+Only brands included in the CycleXDeals India catalog can be selected.
+</div>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Model</label>
+
+<div class="catalog-search">
+
+<input
+id="modelSearch"
+type="search"
+placeholder="🔎 Search model..."
+oninput="filterModelOptions()"
+disabled
+>
+
+</div>
+
+
+<select
+id="model"
+class="catalog-select"
+required
+disabled
+>
+
+<option value="">Select a brand first</option>
+
+</select>
+
+<div class="catalog-help">
+Models automatically change when you select a brand.
+</div>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Category</label>
+
+<select id="category" required>
+
+<option value="MTB">MTB</option>
+<option value="Road">Road</option>
+<option value="Hybrid">Hybrid</option>
+<option value="Kids">Kids</option>
+<option value="E-Bike">⚡ E-Bike / EV Cycle</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Condition</label>
+
+<select id="condition" required>
+
+<option value="Used">Used</option>
+<option value="New">New</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Selling Price (₹)</label>
+
+<input
+id="price"
+type="number"
+min="1"
+required
+placeholder="15000"
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Location in India</label>
+
+<div class="location-grid">
+<select id="listingState" required onchange="populateListingCities()">
+<option value="">Select state / UT</option>
+</select>
+
+<select id="listingCity" required disabled>
+<option value="">Select state first</option>
+</select>
+</div>
+
+<div class="catalog-help">Only Indian states and Union Territories are available.</div>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Details</label>
+
+<textarea
+id="details"
+placeholder="Tell buyers about your cycle..."
+></textarea>
+
+</div>
+
+
+<button id="publishButton" class="submit-button" type="submit">
+🚲 Publish Listing
+</button>
+
+</form>
+
+</section>
+
+</main>
+
+
+<div id="bikeModal" class="modal">
+
+<div class="modal-content">
+
+<button class="close" onclick="closeModal()">×</button>
+
+<div id="modalContent"></div>
+
+</div>
+
+</div>
+
+
+
+<!-- AUTH MODAL -->
+<div id="authModal" class="modal">
+<div class="modal-content">
+<button class="close" onclick="closeAuth()">×</button>
+<h2 id="authTitle">👤 Log in to CycleXDeals</h2>
+<p style="color:#6b7280;margin:8px 0 18px">Create an account to sell cycles and talk to sellers.</p>
+<div class="auth-tabs">
+<button id="loginTab" class="auth-tab active" onclick="setAuthMode('login')">Log in</button>
+<button id="signupTab" class="auth-tab" onclick="setAuthMode('signup')">Sign up</button>
+</div>
+<div id="authStatus" class="auth-status"></div>
+<form id="authForm" onsubmit="submitAuth(event)">
+<div class="form-group" id="displayNameGroup" style="display:none">
+<label>Display name</label>
+<input id="authDisplayName" placeholder="Your name">
+</div>
+<div class="form-group">
+<label>Email</label>
+<input id="authEmail" type="email" required placeholder="you@example.com">
+</div>
+<div class="form-group">
+<label>Password</label>
+<input id="authPassword" type="password" minlength="6" required placeholder="At least 6 characters">
+</div>
+<button class="submit-button" type="submit" id="authSubmitButton">Log in</button>
+</form>
+</div>
+</div>
+
+<!-- MESSAGES MODAL -->
+<div id="messagesModal" class="modal">
+<div class="modal-content">
+<button class="close" onclick="closeMessages()">×</button>
+<h2>💬 Messages</h2>
+<p style="color:#6b7280;margin:8px 0 15px">Your real buyer/seller conversations.</p>
+<div id="messagesList" class="messages-list"><p style="color:#6b7280">Log in to see your messages.</p></div>
+</div>
+</div>
+
+<footer>
+
+<div class="footer-content">
+
+<div>
+
+<h2>CycleXDeals 🚲</h2>
+
+<p>Buy. Ride. Sell.</p>
+
+</div>
+
+<div>
+
+<p>A marketplace made for cyclists.</p>
+
+<p>© 2026 CycleXDeals</p>
+
+</div>
+
+</div>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* =========================================================
+   CYCLEXDEALS V2 — SUPABASE
+   Real accounts, shared listings, messages + notifications
+========================================================= */
+
+const SUPABASE_URL = "https://evxudicnpvxmszpampcj.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_2NqJGbJUd4VWZ7z8_rU6QA_S8NmZkPz";
+
+const { createClient } = window.supabase;
+const db = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+let currentUser = null;
+let currentProfile = null;
+let currentCategory = "All";
+let currentSellerBike = null;
+let currentChat = null;
+let messageChannel = null;
+let notificationChannel = null;
+let authMode = "login";
+
+/* =========================================================
+   INDIA STATES / UTs + MAJOR CITIES
+========================================================= */
+const INDIA_LOCATIONS = {
+"Andhra Pradesh":["Visakhapatnam","Vijayawada","Guntur","Tirupati","Nellore","Kurnool","Rajahmundry"],
+"Arunachal Pradesh":["Itanagar","Naharlagun","Pasighat","Tawang"],
+"Assam":["Guwahati","Dibrugarh","Silchar","Jorhat","Tezpur"],
+"Bihar":["Patna","Gaya","Bhagalpur","Muzaffarpur","Darbhanga"],
+"Chhattisgarh":["Raipur","Bhilai","Bilaspur","Korba","Durg"],
+"Goa":["Panaji","Margao","Vasco da Gama","Mapusa"],
+"Gujarat":["Ahmedabad","Surat","Vadodara","Rajkot","Gandhinagar","Bhavnagar","Jamnagar"],
+"Haryana":["Gurugram","Faridabad","Panipat","Ambala","Hisar","Karnal"],
+"Himachal Pradesh":["Shimla","Dharamshala","Mandi","Solan","Baddi"],
+"Jharkhand":["Ranchi","Jamshedpur","Dhanbad","Bokaro","Deoghar"],
+"Karnataka":["Bengaluru","Mysuru","Mangaluru","Hubballi","Belagavi","Shivamogga","Tumakuru","Udupi"],
+"Kerala":["Thiruvananthapuram","Kochi","Kozhikode","Thrissur","Kannur","Kollam","Alappuzha"],
+"Madhya Pradesh":["Bhopal","Indore","Jabalpur","Gwalior","Ujjain","Sagar"],
+"Maharashtra":["Mumbai","Pune","Nagpur","Nashik","Aurangabad","Navi Mumbai","Thane","Kolhapur","Nanded"],
+"Manipur":["Imphal","Thoubal","Bishnupur"],
+"Meghalaya":["Shillong","Tura","Jowai"],
+"Mizoram":["Aizawl","Lunglei","Champhai"],"Nagaland":["Kohima","Dimapur","Mokokchung"],
+"Odisha":["Bhubaneswar","Cuttack","Rourkela","Puri","Sambalpur","Berhampur"],
+"Punjab":["Ludhiana","Amritsar","Jalandhar","Patiala","Bathinda","Mohali"],
+"Rajasthan":["Jaipur","Jodhpur","Udaipur","Kota","Ajmer","Bikaner","Alwar"],
+"Sikkim":["Gangtok","Namchi","Gyalshing"],
+"Tamil Nadu":["Chennai","Coimbatore","Madurai","Tiruchirappalli","Salem","Tirunelveli","Erode","Vellore"],
+"Telangana":["Hyderabad","Warangal","Nizamabad","Karimnagar","Khammam"],
+"Tripura":["Agartala","Udaipur","Dharmanagar"],
+"Uttar Pradesh":["Lucknow","Noida","Ghaziabad","Kanpur","Agra","Varanasi","Prayagraj","Meerut","Gorakhpur","Bareilly"],
+"Uttarakhand":["Dehradun","Haridwar","Rishikesh","Haldwani","Nainital","Roorkee"],
+"West Bengal":["Kolkata","Howrah","Siliguri","Durgapur","Asansol","Darjeeling"],
+"Andaman and Nicobar Islands":["Port Blair"],
+"Chandigarh":["Chandigarh"],
+"Dadra and Nagar Haveli and Daman and Diu":["Daman","Diu","Silvassa"],
+"Delhi":["New Delhi","Delhi"],
+"Jammu and Kashmir":["Srinagar","Jammu","Anantnag","Baramulla"],
+"Ladakh":["Leh","Kargil"],
+"Lakshadweep":["Kavaratti","Agatti"],
+"Puducherry":["Puducherry","Karaikal","Yanam","Mahe"]
+};
+
+/* Keep the user's current brand/model catalog. */
+const bikeCatalog = [
+
+/* PREMIUM */
+
+{
+brand:"Trek",
+models:[
+"Madone",
+"Domane",
+"Émonda",
+"Checkpoint",
+"Marlin",
+"Fuel EX",
+"Roscoe",
+"FX"
+]
+},
+
+{
+brand:"Specialized",
+models:[
+"S-Works Tarmac",
+"Tarmac",
+"Roubaix",
+"Aethos",
+"Allez",
+"Stumpjumper",
+"Epic",
+"Sirrus"
+]
+},
+
+{
+brand:"Cannondale",
+models:[
+"SuperSix EVO",
+"CAAD13",
+"CAAD Optimo",
+"Synapse",
+"Topstone",
+"Trail",
+"Quick"
+]
+},
+
+{
+brand:"Giant",
+models:[
+"TCR",
+"Propel",
+"Defy",
+"Contend AR",
+"Revolt",
+"Trance",
+"Talon",
+"Escape"
+]
+},
+
+{
+brand:"Scott",
+models:[
+"Addict",
+"Foil",
+"Speedster",
+"Scale",
+"Spark",
+"Aspect",
+"Sub Cross"
+]
+},
+
+{
+brand:"Merida",
+models:[
+"Scultura",
+"Reacto",
+"Silex",
+"Big Nine",
+"Big Trail",
+"Big Seven",
+"Crossway"
+]
+},
+
+{
+brand:"Orbea",
+models:[
+"Orca",
+"Avant",
+"Terra",
+"Alma",
+"Occam",
+"Oiz",
+"Onna"
+]
+},
+
+{
+brand:"Polygon",
+models:[
+"Strattos",
+"Heist",
+"Xtrada",
+"Siskiu",
+"Cascade"
+]
+},
+
+{
+brand:"GT",
+models:[
+"Avalanche",
+"Aggressor",
+"Zaskar",
+"Grade",
+"Transeo"
+]
+},
+
+{
+brand:"Marin",
+models:[
+"Bobcat Trail",
+"San Quentin",
+"Team Marin",
+"Nicasio",
+"Gestalt"
+]
+},
+
+/* INDIA REGULAR */
+
+{
+brand:"Firefox",
+models:[
+"Tremor X",
+"Bad Attitude",
+"Road Runner",
+"Road Runner Pro",
+"Flip Flop",
+"Prism"
+]
+},
+
+{
+brand:"Montra",
+models:[
+"Madrock",
+"Helicon",
+"Backbeat",
+"Trance Pro",
+"Unplugged",
+"Jazz"
+]
+},
+
+{
+brand:"Ninety One",
+models:[
+"Drago",
+"Trooper",
+"Viper",
+"Shadowfax",
+"Meraki",
+"Revolt",
+"Meraki 27.5T Alloy"
+]
+},
+
+{
+brand:"Schnell",
+models:[
+"Holts",
+"Proxima",
+"Ferrara",
+"Khan",
+"Mountain Force"
+]
+},
+
+{
+brand:"Hero Cycles",
+models:[
+"Sprint",
+"Urban",
+"Octane",
+"Ranger",
+"Next"
+]
+},
+
+{
+brand:"Hercules",
+models:[
+"Roadeo A275",
+"Roadeo A50",
+"Roadeo A100",
+"Roadeo Turner",
+"Roadeo Hank"
+]
+},
+
+{
+brand:"Leader",
+models:[
+"Scout",
+"Beast",
+"Beast 27.5",
+"Xtreme",
+"Roadstunner",
+"Urban"
+]
+},
+
+{
+brand:"Urban Terrain",
+models:[
+"UT1000",
+"UT2000",
+"UT3000",
+"Galaxy",
+"Ranger",
+"Bolt"
+]
+},
+
+{
+brand:"Mach City",
+models:[
+"iBike",
+"Munich",
+"Munich 21",
+"iBike Single Speed"
+]
+},
+
+{
+brand:"Cradiac",
+models:[
+"Alpha",
+"Gunfire",
+"Xplorer",
+"Storm",
+"Roar",
+"Transformer"
+]
+},
+
+{
+brand:"Cosmic",
+models:[
+"Troy",
+"Ranger",
+"Flash",
+"Triumph",
+"Butterfly"
+]
+},
+
+/* DECATHLON */
+
+{
+brand:"Rockrider",
+models:[
+"ST20",
+"ST30",
+"ST50",
+"ST100",
+"ST120",
+"Explore 30",
+"Explore 40",
+"Explore 50"
+]
+},
+
+{
+brand:"Triban",
+models:[
+"RC100 Flat Bar",
+"RC100 Drop Bar",
+"RC120",
+"RC500",
+"RC520"
+]
+},
+
+{
+brand:"Riverside",
+models:[
+"Riverside 120",
+"Riverside 500",
+"Riverside 900"
+]
+},
+
+{
+brand:"Van Rysel",
+models:[
+"EDR AF105",
+"EDR CF",
+"RCR",
+"RCR Pro"
+]
+},
+
+{
+brand:"B'Twin",
+models:[
+"My Bike",
+"Rockrider ST20",
+"Rockrider ST50",
+"Riverside 100",
+"Runride 100"
+]
+},
+
+/* =====================================================
+   ⚡ ELECTRIC / EV BRANDS
+===================================================== */
+
+{
+brand:"EMotorad ⚡",
+models:[
+"Viper",
+"Doodle Pro",
+"Doodle",
+"T-Rex Air",
+"T-Rex Pro",
+"T-Rex+ V3",
+"ST-X",
+"Legend 07 MSD Edition",
+"X3",
+"X2",
+"X1",
+"Ranger",
+"Dope",
+"EMX",
+"Neo"
+]
+},
+
+{
+brand:"Hero Lectro ⚡",
+models:[
+"H5",
+"H3",
+"Y3",
+"H7",
+"H4",
+"F6i",
+"Essentia",
+"Essentia SST",
+"Glide SST",
+"Glide Lady",
+"Glide Unisex",
+"E-Zephyr SST",
+"E-Zyhpr",
+"C5X",
+"WINN",
+"WINN-X",
+"Muv-E"
+]
+},
+
+{
+brand:"Toutche ⚡",
+models:[
+"Heileo H100",
+"Heileo H200",
+"Heileo M100",
+"Heileo M200"
+]
+},
+
+{
+brand:"Ninety One ⚡",
+models:[
+"Meraki 27.5T Alloy 13Ah 7S",
+"Wynd 27.5T 7.8Ah"
+]
+},
+
+{
+brand:"Motovolt ⚡",
+models:[
+"Hum",
+"Kivo Easy",
+"Kivo",
+"Kivo 24",
+"Urbn e-Bike"
+]
+},
+
+{
+brand:"Nexzu ⚡",
+models:[
+"Roadlark",
+"Roadlark Cargo",
+"Roadlark Cargo Plus",
+"Bazinga",
+"Rompus Plus",
+"Stormboy",
+"Stormrider"
+]
+},
+
+{
+brand:"SVITCH ⚡",
+models:[
+"Brorix",
+"Velono",
+"Velono EX",
+"Elegon",
+"Elegon EX",
+"NXE",
+"ELE",
+"MXE",
+"LITE XE",
+"XE",
+"XE+",
+"RFF",
+"CSR 762"
+]
+}
+
+];
+
+/* =========================================================
+   HELPERS
+========================================================= */
+function escapeHTML(value){
+    return String(value ?? "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+}
+
+function showStatus(text, type="info"){
+    const el=document.getElementById("authStatus");
+    if(!el)return;
+    el.textContent=text;
+    el.style.background=type==="error"?"#fef2f2":type==="success"?"#f0fdf4":"#f3f4f6";
+    el.style.color=type==="error"?"#991b1b":type==="success"?"#166534":"#374151";
+    el.classList.add("show");
+}
+
+function clearStatus(){
+    document.getElementById("authStatus")?.classList.remove("show");
+}
+
+function showAuth(){
+    clearStatus();
+    document.getElementById("authModal").style.display="flex";
+}
+
+function openAuth(){
+    if(currentUser){
+        const name=currentProfile?.display_name||currentProfile?.username||currentUser.email;
+        if(confirm(`You're signed in as ${name}.\n\nPress OK to log out.`)) logout();
+        return;
+    }
+    setAuthMode("login");
+    showAuth();
+}
+
+function closeAuth(){
+    document.getElementById("authModal").style.display="none";
+}
+
+function setAuthMode(mode){
+    authMode=mode;
+    document.getElementById("loginTab").classList.toggle("active",mode==="login");
+    document.getElementById("signupTab").classList.toggle("active",mode==="signup");
+    document.getElementById("displayNameGroup").style.display=mode==="signup"?"block":"none";
+    document.getElementById("authTitle").textContent=mode==="signup"?"👤 Create your CycleXDeals account":"👤 Log in to CycleXDeals";
+    document.getElementById("authSubmitButton").textContent=mode==="signup"?"Create Account":"Log in";
+    clearStatus();
+}
+
+async function submitAuth(event){
+    event.preventDefault();
+    const email=document.getElementById("authEmail").value.trim();
+    const password=document.getElementById("authPassword").value;
+    const displayName=document.getElementById("authDisplayName").value.trim();
+    const redirectTo=window.location.origin+window.location.pathname;
+    clearStatus();
+
+    if(authMode==="signup"){
+        const {data,error}=await db.auth.signUp({
+            email,password,
+            options:{
+                emailRedirectTo:redirectTo,
+                data:{display_name:displayName}
+            }
+        });
+        if(error){showStatus(error.message,"error");return;}
+        if(data.user){
+            await db.from("profiles").upsert({
+                id:data.user.id,
+                username:email.split("@")[0],
+                display_name:displayName||email.split("@")[0]
+            });
+        }
+        showStatus("Account created. Check your email to confirm your account before logging in.","success");
+        return;
+    }
+
+    const {error}=await db.auth.signInWithPassword({email,password});
+    if(error){showStatus(error.message,"error");return;}
+    closeAuth();
+}
+
+async function logout(){
+    await db.auth.signOut();
+}
+
+/* =========================================================
+   LOCATION UI
+========================================================= */
+function populateStateSelect(id,includeAll=false){
+    const select=document.getElementById(id);
+    if(!select)return;
+    const first=includeAll?'<option value="All">All India — State/UT</option>':'<option value="">Select state / UT</option>';
+    select.innerHTML=first+Object.keys(INDIA_LOCATIONS).map(s=>`<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join("");
+}
+
+function populateListingCities(){
+    const state=document.getElementById("listingState").value;
+    const city=document.getElementById("listingCity");
+    city.innerHTML="<option value=\"\">Select city</option>";
+    city.disabled=!state;
+    if(state && INDIA_LOCATIONS[state]){
+        city.innerHTML+=INDIA_LOCATIONS[state].map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
+    }
+}
+
+function populateBrowseCities(){
+    const state=document.getElementById("locationStateFilter").value;
+    const city=document.getElementById("locationCityFilter");
+    city.innerHTML="<option value=\"All\">All cities</option>";
+    city.disabled=state==="All";
+    if(state!=="All" && INDIA_LOCATIONS[state]){
+        city.innerHTML+=INDIA_LOCATIONS[state].map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
+    }
+}
+
+/* =========================================================
+   AUTH STATE
+========================================================= */
+async function loadProfile(){
+    if(!currentUser){currentProfile=null;return;}
+    const {data}=await db.from("profiles").select("id,username,display_name").eq("id",currentUser.id).maybeSingle();
+    currentProfile=data||null;
+}
+
+function updateAccountUI(){
+    const btn=document.getElementById("accountButton");
+    if(!btn)return;
+    if(currentUser){
+        const name=currentProfile?.display_name||currentProfile?.username||currentUser.email?.split("@")[0]||"Account";
+        btn.textContent="👤 "+name;
+        btn.classList.add("logged-in");
+    }else{
+        btn.textContent="👤 Log in";
+        btn.classList.remove("logged-in");
+    }
+}
+
+async function onAuthChanged(){
+    const {data}=await db.auth.getSession();
+    currentUser=data.session?.user||null;
+    await loadProfile();
+    updateAccountUI();
+    await loadListings();
+    await loadUnreadCount();
+    setupRealtime();
+}
+
+/* =========================================================
+   LISTINGS
+========================================================= */
+async function loadListings(){
+    const {data,error}=await db
+        .from("listings")
+        .select("*, seller:profiles(id,display_name,username)")
+        .eq("status","active")
+        .order("created_at",{ascending:false});
+    if(error){
+        console.error(error);
+        renderListings([]);
+        return;
+    }
+    renderListings(data||[]);
+}
+
+function renderListings(list){
+    const grid=document.getElementById("bikeGrid");
+    grid.innerHTML="";
+    if(!list.length){
+        grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:50px;color:#6b7280"><h2>No cycles listed yet 😕</h2><p style="margin-top:8px">Be the first person to list a cycle.</p></div>`;
+        return;
+    }
+    list.forEach(bike=>{
+        const card=document.createElement("div");
+        card.className="card";
+        const sellerName=bike.seller?.display_name||bike.seller?.username||"Seller";
+        const mine=currentUser && bike.seller_id===currentUser.id;
+        card.innerHTML=`
+            <div class="bike-image">${bike.image_urls?.length?`<img src="${escapeHTML(bike.image_urls[0])}" style="width:100%;height:100%;object-fit:cover" alt="Cycle">`:bike.category==="E-Bike"?"⚡":bike.category==="Road"?"🏁":bike.category==="Kids"?"🧒":"🚲"}</div>
+            <div class="card-body">
+                <h3>${escapeHTML(bike.brand)} ${escapeHTML(bike.model)}</h3>
+                <div class="price">₹${Number(bike.price).toLocaleString("en-IN")}</div>
+                <div class="details">${escapeHTML(bike.condition)} · ${escapeHTML(bike.category)}</div>
+                <div class="location">📍 ${escapeHTML(bike.city)}, ${escapeHTML(bike.state)}</div>
+                <div class="location">👤 ${escapeHTML(sellerName)}</div>
+                <button class="view-button" onclick="viewBike(${bike.id})">View Details</button>
+                ${mine?`<div class="manage-row"><button class="manage-btn edit" onclick="editListing(${bike.id})">✏️ Edit</button><button class="manage-btn delete" onclick="deleteListing(${bike.id})">🗑️ Delete</button></div>`:""}
+            </div>`;
+        grid.appendChild(card);
+    });
+}
+
+async function viewBike(id){
+    const {data,error}=await db.from("listings").select("*, seller:profiles(id,display_name,username)").eq("id",id).single();
+    if(error||!data){alert("Couldn't open this listing.");return;}
+    currentSellerBike=data;
+    const sellerName=data.seller?.display_name||data.seller?.username||"Seller";
+    document.getElementById("modalContent").innerHTML=`
+        <div class="bike-image" style="height:260px;border-radius:12px">${data.image_urls?.length?`<img src="${escapeHTML(data.image_urls[0])}" style="width:100%;height:100%;object-fit:cover;border-radius:12px" alt="Cycle">`:data.category==="E-Bike"?"⚡":data.category==="Road"?"🏁":data.category==="Kids"?"🧒":"🚲"}</div>
+        <h2 style="margin-top:20px">${escapeHTML(data.brand)} ${escapeHTML(data.model)}</h2>
+        <div class="modal-price">₹${Number(data.price).toLocaleString("en-IN")}</div>
+        <p><strong>Category:</strong> ${escapeHTML(data.category)}</p>
+        <p style="margin-top:8px"><strong>Condition:</strong> ${escapeHTML(data.condition)}</p>
+        <p style="margin-top:8px"><strong>Location:</strong> 📍 ${escapeHTML(data.city)}, ${escapeHTML(data.state)}</p>
+        <p style="margin-top:8px"><strong>Seller:</strong> ${escapeHTML(sellerName)}</p>
+        <p style="margin-top:20px;line-height:1.6">${escapeHTML(data.details||"No description provided.")}</p>
+        ${currentUser?.id===data.seller_id?`<div class="manage-row"><button class="manage-btn edit" onclick="closeModal();editListing(${data.id})">✏️ Edit Listing</button><button class="manage-btn delete" onclick="closeModal();deleteListing(${data.id})">🗑️ Delete Listing</button></div>`:`<button class="contact-button" onclick="contactSeller()">💬 Talk to Seller</button>`}`;
+    document.getElementById("bikeModal").style.display="flex";
+}
+
+async function deleteListing(id){
+    if(!currentUser){showAuth();return;}
+    if(!confirm("Delete this listing? This cannot be undone."))return;
+    const {error}=await db.from("listings").delete().eq("id",id).eq("seller_id",currentUser.id);
+    if(error){alert(error.message);return;}
+    await loadListings();
+}
+
+async function editListing(id){
+    if(!currentUser){showAuth();return;}
+    const {data,error}=await db.from("listings").select("*").eq("id",id).eq("seller_id",currentUser.id).single();
+    if(error||!data){alert("Listing not found or you do not own it.");return;}
+    document.getElementById("editingListingId").value=data.id;
+    document.getElementById("brand").value=data.brand;
+    document.getElementById("model").value=data.model;
+    document.getElementById("category").value=data.category;
+    document.getElementById("condition").value=data.condition;
+    document.getElementById("price").value=data.price;
+    document.getElementById("listingState").value=data.state;
+    populateListingCities();
+    document.getElementById("listingCity").value=data.city;
+    document.getElementById("details").value=data.details||"";
+    document.getElementById("publishButton").textContent="💾 Save Changes";
+    showSell();
+}
+
+async function addBike(event){
+    event.preventDefault();
+    if(!currentUser){showAuth();return;}
+    const brand=document.getElementById("brand").value;
+    const model=document.getElementById("model").value;
+    const state=document.getElementById("listingState").value;
+    const city=document.getElementById("listingCity").value;
+    if(!brand||!model||!state||!city){alert("Please complete the brand, model and India location.");return;}
+
+    const payload={
+        seller_id:currentUser.id,
+        brand,model,
+        category:document.getElementById("category").value,
+        condition:document.getElementById("condition").value,
+        price:Number(document.getElementById("price").value),
+        state,city,
+        details:document.getElementById("details").value.trim(),
+        image_urls:[]
+    };
+
+    const editingId=document.getElementById("editingListingId").value;
+    let error;
+    if(editingId){
+        ({error}=await db.from("listings").update(payload).eq("id",editingId).eq("seller_id",currentUser.id));
+    }else{
+        ({error}=await db.from("listings").insert(payload));
+    }
+    if(error){alert(error.message);return;}
+
+    event.target.reset();
+    document.getElementById("editingListingId").value="";
+    document.getElementById("model").innerHTML='<option value="">Select a brand first</option>';
+    document.getElementById("model").disabled=true;
+    document.getElementById("modelSearch").value="";
+    document.getElementById("modelSearch").disabled=true;
+    document.getElementById("listingCity").innerHTML='<option value="">Select state first</option>';
+    document.getElementById("listingCity").disabled=true;
+    document.getElementById("publishButton").textContent="🚲 Publish Listing";
+    showHome();
+    await loadListings();
+}
+
+/* =========================================================
+   FILTERS
+========================================================= */
+function searchBikes(){applyFilters();}
+function filterCategory(category,element){
+    currentCategory=category;
+    document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
+    element.classList.add("active");
+    applyFilters();
+}
+async function applyFilters(){
+    const condition=document.getElementById("conditionFilter").value;
+    const price=document.getElementById("priceFilter").value;
+    const search=document.getElementById("searchInput").value.toLowerCase().trim();
+    const state=document.getElementById("locationStateFilter").value;
+    const city=document.getElementById("locationCityFilter").value;
+    const {data,error}=await db.from("listings").select("*, seller:profiles(id,display_name,username)").eq("status","active").order("created_at",{ascending:false});
+    if(error){console.error(error);return;}
+    const filtered=(data||[]).filter(bike=>{
+        if(currentCategory!=="All"&&bike.category!==currentCategory)return false;
+        if(condition!=="All"&&bike.condition!==condition)return false;
+        if(price!=="All"&&Number(bike.price)>Number(price))return false;
+        if(state!=="All"&&bike.state!==state)return false;
+        if(city!=="All"&&bike.city!==city)return false;
+        if(search){
+            const text=`${bike.brand} ${bike.model} ${bike.category} ${bike.city} ${bike.state} ${bike.details}`.toLowerCase();
+            if(!text.includes(search))return false;
+        }
+        return true;
+    });
+    renderListings(filtered);
+}
+
+/* =========================================================
+   BRAND / MODEL SEARCH
+========================================================= */
+function populateBrandOptions(){
+    const select=document.getElementById("brand");
+    select.innerHTML='<option value="">Select a brand</option>'+bikeCatalog.map(item=>`<option value="${escapeHTML(item.brand)}">${escapeHTML(item.brand)}</option>`).join("");
+}
+function filterBrandOptions(){
+    const search=document.getElementById("brandSearch").value.toLowerCase().trim();
+    const select=document.getElementById("brand");
+    const current=select.value;
+    const matches=bikeCatalog.filter(item=>item.brand.toLowerCase().includes(search));
+    select.innerHTML='<option value="">Select a brand</option>'+matches.map(item=>`<option value="${escapeHTML(item.brand)}">${escapeHTML(item.brand)}</option>`).join("");
+    if(matches.some(x=>x.brand===current))select.value=current;
+}
+function updateModelOptions(){
+    const brand=document.getElementById("brand").value;
+    const model=document.getElementById("model");
+    const search=document.getElementById("modelSearch");
+    search.value="";
+    if(!brand){model.disabled=true;search.disabled=true;model.innerHTML='<option value="">Select a brand first</option>';return;}
+    const item=bikeCatalog.find(x=>x.brand===brand);
+    if(!item)return;
+    model.disabled=false;search.disabled=false;
+    model.innerHTML='<option value="">Select a model</option>'+item.models.map(m=>`<option value="${escapeHTML(m)}">${escapeHTML(m)}</option>`).join("");
+}
+function filterModelOptions(){
+    const brand=document.getElementById("brand").value;
+    const search=document.getElementById("modelSearch").value.toLowerCase().trim();
+    const model=document.getElementById("model");
+    if(!brand)return;
+    const item=bikeCatalog.find(x=>x.brand===brand);
+    if(!item)return;
+    const current=model.value;
+    const matches=item.models.filter(m=>m.toLowerCase().includes(search));
+    model.innerHTML='<option value="">Select a model</option>'+matches.map(m=>`<option value="${escapeHTML(m)}">${escapeHTML(m)}</option>`).join("");
+    if(matches.includes(current))model.value=current;
+}
+
+/* =========================================================
+   MESSAGES
+========================================================= */
+async function contactSeller(){
+    if(!currentUser){closeModal();showAuth();showStatus("Log in to message a seller.");return;}
+    const listing=currentSellerBike;
+    if(!listing||listing.seller_id===currentUser.id)return;
+    await openConversation(listing.id,listing.seller_id,`${listing.brand} ${listing.model}`);
+}
+
+async function openConversation(listingId,otherUserId,title){
+    currentChat={listingId,otherUserId,title};
+    closeModal();
+    const modal=document.getElementById("messagesModal");
+    modal.style.display="flex";
+    await renderMessagesList();
+    await renderCurrentConversation();
+}
+
+async function renderCurrentConversation(){
+    if(!currentChat)return;
+    let list=document.getElementById("messagesList");
+    const {data,error}=await db.from("messages").select("id,sender_id,receiver_id,message,created_at,is_read").eq("listing_id",currentChat.listingId).or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${currentChat.otherUserId}),and(sender_id.eq.${currentChat.otherUserId},receiver_id.eq.${currentUser.id})`).order("created_at",{ascending:true});
+    if(error){list.innerHTML=`<p style="color:#991b1b">${escapeHTML(error.message)}</p>`;return;}
+    list.innerHTML=`<div style="font-weight:800;margin-bottom:10px">${escapeHTML(currentChat.title)}</div><div id="conversationBox" class="message-box"></div><form id="messageSendForm" style="display:flex;gap:8px"><input id="liveMessageInput" required placeholder="Write a message..." style="flex:1;padding:12px;border:1px solid #d1d5db;border-radius:8px"><button class="contact-button" style="margin-top:0;width:auto;padding:12px 16px">Send</button></form>`;
+    const box=document.getElementById("conversationBox");
+    (data||[]).forEach(m=>{
+        const d=document.createElement("div");d.className="msg "+(m.sender_id===currentUser.id?"me":"");d.textContent=m.message;box.appendChild(d);
+    });
+    box.scrollTop=box.scrollHeight;
+    await db.from("messages").update({is_read:true}).eq("listing_id",currentChat.listingId).eq("receiver_id",currentUser.id).eq("sender_id",currentChat.otherUserId);
+    document.getElementById("messageSendForm").onsubmit=async e=>{
+        e.preventDefault();
+        const inp=document.getElementById("liveMessageInput");
+        const text=inp.value.trim();
+        if(!text)return;
+        const {error}=await db.from("messages").insert({sender_id:currentUser.id,receiver_id:currentChat.otherUserId,listing_id:currentChat.listingId,message:text});
+        if(error){alert(error.message);return;}
+        inp.value="";
+        await renderCurrentConversation();
+        await loadUnreadCount();
+    };
+}
+
+async function renderMessagesList(){
+    const list=document.getElementById("messagesList");
+    if(!currentUser){list.innerHTML='<p style="color:#6b7280">Log in to see your messages.</p>';return;}
+    const {data,error}=await db.from("messages").select("id,sender_id,receiver_id,listing_id,message,created_at,listings(id,brand,model,state,city)").or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`).order("created_at",{ascending:false}).limit(100);
+    if(error){list.innerHTML=`<p style="color:#991b1b">${escapeHTML(error.message)}</p>`;return;}
+    const threads=new Map();
+    (data||[]).forEach(m=>{
+        const other=m.sender_id===currentUser.id?m.receiver_id:m.sender_id;
+        const key=`${m.listing_id}-${other}`;
+        if(!threads.has(key))threads.set(key,m);
+    });
+    if(!threads.size){list.innerHTML='<p style="color:#6b7280">No messages yet. Open a cycle and tap “Talk to Seller”.</p>';return;}
+    const ids=[...threads.values()].map(m=>m.sender_id===currentUser.id?m.receiver_id:m.sender_id);
+    const unique=[...new Set(ids)];
+    const {data:profiles}=await db.from("profiles").select("id,display_name,username").in("id",unique);
+    const profileMap=new Map((profiles||[]).map(p=>[p.id,p]));
+    list.innerHTML="";
+    threads.forEach(m=>{
+        const other=m.sender_id===currentUser.id?m.receiver_id:m.sender_id;
+        const p=profileMap.get(other);const name=p?.display_name||p?.username||"User";
+        const title=m.listings?`${m.listings.brand} ${m.listings.model}`:"CycleXDeals chat";
+        const item=document.createElement("div");item.className="message-thread";item.innerHTML=`<strong>${escapeHTML(name)}</strong><br><span style="font-size:13px;color:#6b7280">${escapeHTML(title)}</span><br><span style="color:#374151">${escapeHTML(m.message)}</span>`;
+        item.onclick=()=>openConversation(m.listing_id,other,title);
+        list.appendChild(item);
+    });
+}
+
+function showMessages(){
+    if(!currentUser){setAuthMode("login");showAuth();return;}
+    document.getElementById("messagesModal").style.display="flex";
+    currentChat=null;
+    renderMessagesList();
+}
+function closeMessages(){
+    currentChat=null;
+    document.getElementById("messagesModal").style.display="none";
+}
+
+async function loadUnreadCount(){
+    if(!currentUser){document.getElementById("navUnread").style.display="none";return;}
+    const {count}=await db.from("notifications").select("id",{count:"exact",head:true}).eq("user_id",currentUser.id).eq("is_read",false);
+    const el=document.getElementById("navUnread");
+    if(count>0){el.textContent=count;el.style.display="inline-flex";}else el.style.display="none";
+}
+
+/* =========================================================
+   NAV / PAGE
+========================================================= */
+function showSell(){
+    if(!currentUser){setAuthMode("login");showAuth();showStatus("Create an account or log in before selling a cycle.");return;}
+    document.getElementById("listingSection").style.display="none";
+    document.getElementById("sellSection").style.display="block";
+    window.scrollTo({top:document.getElementById("sellSection").offsetTop-80,behavior:"smooth"});
+}
+function showHome(){
+    document.getElementById("sellSection").style.display="none";
+    document.getElementById("listingSection").style.display="block";
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+function scrollToListings(){document.getElementById("listingSection").scrollIntoView({behavior:"smooth"});}
+
+/* =========================================================
+   REALTIME
+========================================================= */
+function setupRealtime(){
+    if(!currentUser)return;
+    if(messageChannel)db.removeChannel(messageChannel);
+    if(notificationChannel)db.removeChannel(notificationChannel);
+
+    messageChannel=db.channel("cyclexdeals-messages-"+currentUser.id)
+        .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:`receiver_id=eq.${currentUser.id}`},async payload=>{
+            await loadUnreadCount();
+            if(currentChat && payload.new.listing_id===currentChat.listingId){await renderCurrentConversation();}
+        })
+        .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:`sender_id=eq.${currentUser.id}`},async payload=>{
+            if(currentChat && payload.new.listing_id===currentChat.listingId){await renderCurrentConversation();}
+        })
+        .subscribe();
+
+    notificationChannel=db.channel("cyclexdeals-notifications-"+currentUser.id)
+        .on("postgres_changes",{event:"INSERT",schema:"public",table:"notifications",filter:`user_id=eq.${currentUser.id}`},()=>loadUnreadCount())
+        .subscribe();
+}
+
+/* =========================================================
+   MODALS
+========================================================= */
+function closeModal(){document.getElementById("bikeModal").style.display="none";}
+window.addEventListener("click",event=>{
+    const bikeModal=document.getElementById("bikeModal");
+    const authModal=document.getElementById("authModal");
+    const messagesModal=document.getElementById("messagesModal");
+    if(event.target===bikeModal)closeModal();
+    if(event.target===authModal)closeAuth();
+    if(event.target===messagesModal)closeMessages();
+});
+
+/* =========================================================
+   STARTUP
+========================================================= */
+populateBrandOptions();
+populateStateSelect("listingState",false);
+populateStateSelect("locationStateFilter",true);
+populateBrowseCities();
+
+db.auth.onAuthStateChange(async()=>{
+    /* Do not call heavy Supabase methods directly inside the auth callback. */
+    setTimeout(onAuthChanged,0);
+});
+
+onAuthChanged();
+</script>
+
+</body>
+</html>
